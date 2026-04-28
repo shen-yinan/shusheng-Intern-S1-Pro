@@ -1,0 +1,14 @@
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="sk-wEgHQonCRSXidcokMQ5cRipUnYJYocsxvv1sj4d2NGZwLDpv",
+    base_url="https://chat.intern-ai.org.cn/api/v1/",
+)
+
+chat_rsp = client.chat.completions.create(
+    model="intern-latest",
+    messages=[{"role": "user", "content": "讲个笑话"}],
+)
+
+for choice in chat_rsp.choices:
+    print(choice.message.content)
